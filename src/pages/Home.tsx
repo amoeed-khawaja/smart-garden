@@ -1,4 +1,4 @@
-import { Box, Container, Typography, Grid, Card, CardContent, CardActions, Button, Paper, Alert } from '@mui/material';
+import { Box, Container, Typography, Card, CardContent, CardActions, Button, Paper, Alert } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import {
   CameraAlt,
@@ -80,9 +80,9 @@ export default function Home() {
         </Typography>
       </Paper>
 
-      <Grid container spacing={3}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' }, gap: 3 }}>
         {features.map((feature) => (
-          <Grid item xs={12} sm={6} md={3} key={feature.title}>
+          <Box key={feature.title}>
             <Card
               sx={{
                 height: '100%',
@@ -123,9 +123,9 @@ export default function Home() {
                 </Button>
               </CardActions>
             </Card>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
     </Container>
   );
 }

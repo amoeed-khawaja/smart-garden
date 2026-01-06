@@ -3,7 +3,6 @@ import {
   Container,
   Box,
   Typography,
-  Grid,
   Card,
   CardContent,
   CardActions,
@@ -110,9 +109,9 @@ export default function History() {
           </Button>
         </Alert>
       ) : (
-        <Grid container spacing={3}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }, gap: 3 }}>
           {scanHistory.map((entry) => (
-            <Grid item xs={12} sm={6} md={4} key={entry.id}>
+            <Box key={entry.id}>
               <Card>
                 <Box
                   sx={{
@@ -180,9 +179,9 @@ export default function History() {
                   </IconButton>
                 </CardActions>
               </Card>
-            </Grid>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       )}
 
       {/* Delete Confirmation Dialog */}
